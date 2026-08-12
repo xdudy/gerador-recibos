@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Recibos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Gerador de recibos</h1>
+<p class="sub">Preencha os dados, gere o comprovante e mantenha o histórico salvo.</p>
+
+<div class="wrap">
+  <!-- FORMULÁRIO -->
+  <div class="panel" id="formPanel">
+    <h2>Dados do recibo</h2>
+
+    <div class="row2">
+      <div>
+        <label>Número do recibo</label>
+        <input id="num-recibo" readonly placeholder="0001">
+      </div>
+      <div>
+        <label>Data</label>
+        <input id="data-recibo" type="date" readonly>
+      </div>
+    </div>
+
+    <h2>Emitente (vendedor)</h2>
+    <label>Nome / Razão social</label>
+    <input id="emit-nome" placeholder="Nome completo ou empresa">
+    <div class="row2">
+      <div>
+        <label>CPF / CNPJ</label>
+        <input id="emit-cpf" placeholder="000.000.000-00 ou 00.000.000/0000-00">
+      </div>
+      <div>
+        <label>Telefone</label>
+        <input id="emit-tel" placeholder="(00) 00000-0000">
+      </div>
+    </div>
+    <label>Endereço</label>
+    <input id="emit-end" placeholder="Rua, número, bairro, cidade/UF">
+
+    <h2>Comprador</h2>
+    <label>Nome / Razão social</label>
+    <input id="comp-nome" placeholder="Nome completo ou empresa">
+    <label>CPF / CNPJ</label>
+    <input id="comp-cpf" placeholder="000.000.000-00 ou 00.000.000/0000-00">
+
+    <h2>Itens comprados</h2>
+    <div class="item-cabecalho">
+      <span>Descrição</span>
+      <span>Qtd.</span>
+      <span>Valor unit.</span>
+      <span>Subtotal</span>
+      <span></span>
+    </div>
+    <div id="itens-lista"></div>
+    <button type="button" class="btn-add" id="btn-adicionar-item">+ Adicionar item</button>
+
+    <h2>Pagamento e observações</h2>
+    <div class="row2">
+      <div>
+        <label>Forma de pagamento</label>
+        <select id="forma-pagamento">
+          <option value="">Selecione...</option>
+          <option>Débito</option>
+          <option>Crédito</option>
+          <option>Pix</option>
+        </select>
+      </div>
+    </div>
+    <label>Observações</label>
+    <textarea id="observacoes" placeholder="Observações adicionais (opcional)"></textarea>
+
+    <div class="actions">
+      <button id="btn-limpar" class="secondary">Limpar</button>
+    </div>
+  </div>
+
+  <!-- COMPROVANTE -->
+  <div class="panel" id="comprovantePanel">
+    <h2>Comprovante</h2>
+    <div id="printArea">
+      <div class="receipt" id="receiptBox">
+        <p class="empty">Preencha o formulário para gerar o comprovante.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-salvar">Salvar no histórico</button>
+      <button id="btn-imprimir" class="secondary">Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTÓRICO -->
+<div class="wrap">
+  <div class="panel" style="grid-column: 1 / -1;">
+    <h2>Histórico de recibos</h2>
+    <input class="search" id="busca" placeholder="Buscar por número, valor, pagamento, horário ou nome...">
+    <div class="stat" id="statTotal"></div>
+    <div id="historicoList"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
